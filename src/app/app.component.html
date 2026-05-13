@@ -1,0 +1,14 @@
+<nav>
+  <a routerLink="/chats">Chats</a>
+  <span class="spacer"></span>
+  <ng-container *ngIf="authStorage.isLoggedIn(); else notLoggedIn">
+    <button (click)="logout()">Logout</button>
+  </ng-container>
+  <ng-template #notLoggedIn>
+    <a routerLink="/sign-in">Sign In</a>
+    <a routerLink="/register">Register</a>
+  </ng-template>
+</nav>
+<main>
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,31 @@
+<div class="chat-list-container">
+  <h2>Chats</h2>
+
+  <div class="create-chat-form">
+    <h3>Create New Chat</h3>
+    <div class="form-field">
+      <label>Chat Name</label>
+      <input [(ngModel)]="newChatName" placeholder="Enter chat name" name="chatName">
+    </div>
+    <div class="form-field">
+      <label>Add Members</label>
+      <div class="user-checkboxes">
+        <label *ngFor="let user of users" class="checkbox-label">
+          <input type="checkbox" [value]="user.username"
+                 [checked]="selectedUsernames.includes(user.username)"
+                 (change)="toggleUser(user.username, $event)">
+          {{ user.username }}
+        </label>
+      </div>
+    </div>
+    <button (click)="createChat()" class="create-btn">Create Chat</button>
+  </div>
+
+  <div class="error" *ngIf="error">{{ error }}</div>
+
+  <ul class="chats">
+    <li *ngFor="let chat of chats" (click)="openChat(chat.id)">
+      <strong>{{ chat.name }}</strong>
+    </li>
+  </ul>
+</div>

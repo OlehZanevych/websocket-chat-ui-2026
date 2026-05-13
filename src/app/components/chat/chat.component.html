@@ -1,0 +1,14 @@
+<div class="chat-container">
+  <div class="messages" #messagesContainer>
+    <div *ngFor="let msg of messages" class="message">
+      <strong>{{ msg.senderUsername }}</strong>
+      <span class="time">{{ msg.sentAt | slice:11:16 }}</span>
+      <p>{{ msg.content }}</p>
+    </div>
+  </div>
+  <div class="send-form">
+    <input [(ngModel)]="newMessage" name="message" placeholder="Type a message..."
+           (keyup.enter)="send()">
+    <button (click)="send()">Send</button>
+  </div>
+</div>
